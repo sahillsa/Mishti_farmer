@@ -1,0 +1,48 @@
+<section class="page">
+  <section class="shop-head">
+    <div>
+      <p class="eyebrow">Shop dairy</p>
+      <h1>Products</h1>
+    </div>
+    <ion-button routerLink="/cart">
+      <ion-icon slot="start" name="bag-handle-outline"></ion-icon>
+      Cart
+    </ion-button>
+  </section>
+
+  <section class="filters">
+    <ion-searchbar [(ngModel)]="search" (ionInput)="load()" placeholder="Search milk, paneer, sweets"></ion-searchbar>
+    <ion-segment [(ngModel)]="category" (ionChange)="load()" scrollable="true">
+      <ion-segment-button *ngFor="let item of categories" [value]="item">
+        <ion-label>{{ item }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </section>
+
+  <p class="error-banner" *ngIf="error">{{ error }}</p>
+  <div class="empty-state" *ngIf="loading">Loading products...</div>
+  <div class="empty-state" *ngIf="!loading && !products.length">No products found.</div>
+
+  <div class="shop-grid" *ngIf="!loading && products.length">
+    <ion-card class="shop-card" *ngFor="let product of products">
+      <img [src]="product.imageUrl" [alt]="product.name">
+      <ion-card-content class="shop-card-body">
+        <div class="stock-line">
+          <ion-chip color="secondary">{{ product.category }}</ion-chip>
+          <ion-badge color="primary">{{ product.stock }} in stock</ion-badge>
+        </div>
+        <ion-card-title>{{ product.name }}</ion-card-title>
+        <p>{{ product.description }}</p>
+        <div class="price-row">
+          <strong>INR {{ product.price }}</strong>
+          <del>INR {{ product.mrp }}</del>
+          <span>{{ product.unit }}</span>
+        </div>
+        <ion-button expand="block" (click)="add(product)">
+          <ion-icon slot="start" name="bag-handle-outline"></ion-icon>
+          Add to cart
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</section>

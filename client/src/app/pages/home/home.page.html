@@ -1,0 +1,82 @@
+<section class="page home-page">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Dairy marketplace</p>
+      <h1>Fresh milk, paneer, curd, ghee, and sweets for everyday homes.</h1>
+      <p>Mishti Farmer brings 15 handpicked dairy products with local delivery, secure checkout, and order tracking.</p>
+      <div class="hero-actions">
+        <ion-button routerLink="/products">
+          <ion-icon slot="start" name="storefront-outline"></ion-icon>
+          Shop products
+        </ion-button>
+        <ion-button fill="outline" routerLink="/orders">
+          <ion-icon slot="start" name="receipt-outline"></ion-icon>
+          My orders
+        </ion-button>
+      </div>
+    </div>
+  </section>
+
+  <ion-grid class="metrics">
+    <ion-row>
+      <ion-col size="12" size-md="4">
+        <ion-card>
+          <ion-card-content>
+            <strong>15</strong>
+            <span>Dairy products</span>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-card>
+          <ion-card-content>
+            <strong>5%</strong>
+            <span>Tax calculation</span>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-card>
+          <ion-card-content>
+            <strong>699</strong>
+            <span>Free delivery threshold</span>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">Popular picks</p>
+      <h2>Featured products</h2>
+    </div>
+    <ion-button fill="clear" routerLink="/products">
+      View all
+      <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+    </ion-button>
+  </section>
+
+  <div class="product-grid" *ngIf="!loading; else loadingState">
+    <ion-card class="product-card" *ngFor="let product of products">
+      <img [src]="product.imageUrl" [alt]="product.name">
+      <ion-card-header>
+        <ion-chip color="secondary">{{ product.category }}</ion-chip>
+        <ion-card-title>{{ product.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content class="product-body">
+        <p>{{ product.description }}</p>
+        <footer>
+          <strong>INR {{ product.price }}</strong>
+          <ion-button size="small" (click)="add(product)">
+            <ion-icon slot="start" name="bag-handle-outline"></ion-icon>
+            Add
+          </ion-button>
+        </footer>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ng-template #loadingState>
+    <div class="empty-state">Loading fresh picks...</div>
+  </ng-template>
+</section>

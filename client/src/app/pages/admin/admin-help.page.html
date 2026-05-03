@@ -1,0 +1,41 @@
+<section class="page admin-page">
+  <section class="admin-head">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>User queries</h1>
+    </div>
+    <ion-button fill="outline" routerLink="/admin/dashboard">Dashboard</ion-button>
+  </section>
+
+  <p class="error-banner" *ngIf="error">{{ error }}</p>
+  <div class="empty-state" *ngIf="loading">Loading help queries...</div>
+
+  <div class="admin-list" *ngIf="!loading">
+    <ion-card class="admin-query" *ngFor="let query of queries">
+      <header>
+        <div>
+          <h2>{{ query.subject }}</h2>
+          <p>{{ query.name }} | {{ query.email }} | {{ query.mobile }}</p>
+        </div>
+        <ion-select
+          interface="popover"
+          [value]="query.status"
+          (ionChange)="changeStatus(query, $any($event).detail.value)">
+          <ion-select-option *ngFor="let status of statuses" [value]="status">{{ status }}</ion-select-option>
+        </ion-select>
+      </header>
+
+      <p>{{ query.message }}</p>
+      <small>{{ query.createdAt | date: 'medium' }}</small>
+
+      <ion-item>
+        <ion-label position="stacked">Admin reply</ion-label>
+        <ion-textarea [(ngModel)]="query.adminReply" rows="3"></ion-textarea>
+      </ion-item>
+
+      <ion-button size="small" (click)="saveReply(query)">
+        Save reply
+      </ion-button>
+    </ion-card>
+  </div>
+</section>

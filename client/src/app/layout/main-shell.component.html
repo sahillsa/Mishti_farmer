@@ -1,0 +1,77 @@
+<ion-split-pane contentId="main-content">
+  <ion-menu contentId="main-content" type="overlay">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Mishti Farmer</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list lines="none" *ngIf="user$ | async as user">
+        <ng-container *ngFor="let item of navItems">
+          <ion-menu-toggle auto-hide="false" *ngIf="!item.adminOnly || user.role === 'admin'">
+            <ion-item button detail="false" [routerLink]="item.path" routerLinkActive="selected">
+              <ion-icon slot="start" [name]="item.icon"></ion-icon>
+              <ion-label>{{ item.label }}</ion-label>
+              <ion-badge *ngIf="item.path === '/cart' && (count$ | async) as count" slot="end" color="warning">
+                {{ count }}
+              </ion-badge>
+            </ion-item>
+          </ion-menu-toggle>
+        </ng-container>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page shell" id="main-content">
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <ion-menu-button>
+            <ion-icon name="menu-outline"></ion-icon>
+          </ion-menu-button>
+        </ion-buttons>
+        <ion-title>Mishti Farmer</ion-title>
+        <ion-buttons slot="end" *ngIf="user$ | async as user">
+          <ion-button fill="clear" routerLink="/cart" aria-label="Open cart">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <ion-badge *ngIf="count$ | async as count" color="warning">{{ count }}</ion-badge>
+          </ion-button>
+          <ion-button fill="clear" (click)="logout()" aria-label="Logout">
+            <ion-icon name="log-out-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <router-outlet></router-outlet>
+    </ion-content>
+
+    <ion-footer class="mobile-nav ion-no-border" *ngIf="user$ | async as user">
+      <ion-toolbar>
+        <nav>
+          <a routerLink="/home" routerLinkActive="active">
+            <ion-icon name="home-outline"></ion-icon>
+            <span>Home</span>
+          </a>
+          <a routerLink="/products" routerLinkActive="active">
+            <ion-icon name="storefront-outline"></ion-icon>
+            <span>Shop</span>
+          </a>
+          <a routerLink="/cart" routerLinkActive="active">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span>Cart</span>
+          </a>
+          <a routerLink="/orders" routerLinkActive="active">
+            <ion-icon name="receipt-outline"></ion-icon>
+            <span>Orders</span>
+          </a>
+          <a [routerLink]="user.role === 'admin' ? '/admin/dashboard' : '/account'" routerLinkActive="active">
+            <ion-icon [name]="user.role === 'admin' ? 'shield-checkmark-outline' : 'person-circle-outline'"></ion-icon>
+            <span>{{ user.role === 'admin' ? 'Admin' : 'Me' }}</span>
+          </a>
+        </nav>
+      </ion-toolbar>
+    </ion-footer>
+  </div>
+</ion-split-pane>

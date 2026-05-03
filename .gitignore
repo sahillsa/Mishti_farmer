@@ -1,0 +1,10 @@
+node_modules/
+dist/
+www/
+.angular/
+.DS_Store
+.env
+*.log
+coverage/
+client/android/
+client/ios/

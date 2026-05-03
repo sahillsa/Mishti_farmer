@@ -1,0 +1,58 @@
+<section class="page admin-page">
+  <section class="admin-head">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>All orders</h1>
+    </div>
+    <ion-button fill="outline" routerLink="/admin/dashboard">Dashboard</ion-button>
+  </section>
+
+  <p class="error-banner" *ngIf="error">{{ error }}</p>
+  <div class="empty-state" *ngIf="loading">Loading orders...</div>
+
+  <div class="admin-list" *ngIf="!loading">
+    <ion-card class="admin-order" *ngFor="let order of orders">
+      <header>
+        <div>
+          <h2>{{ order.orderNumber }}</h2>
+          <p>{{ order.createdAt | date: 'medium' }}</p>
+        </div>
+        <ion-select
+          interface="popover"
+          [value]="order.status"
+          (ionChange)="changeStatus(order, $any($event).detail.value)">
+          <ion-select-option *ngFor="let status of statuses" [value]="status">{{ status }}</ion-select-option>
+        </ion-select>
+      </header>
+
+      <ion-list class="admin-customer" lines="none">
+        <ion-item>
+          <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+          <ion-label>
+            <h3>{{ userName(order) }}</h3>
+            <p>{{ order.customer.email }} | {{ order.customer.mobile }}</p>
+            <p>
+              {{ order.customer.address.line1 }},
+              {{ order.customer.address.line2 }}
+              {{ order.customer.address.city }},
+              {{ order.customer.address.state }}
+              {{ order.customer.address.pincode }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-list class="admin-items" lines="full">
+        <ion-item *ngFor="let item of order.items">
+          <ion-label>{{ item.name }} ({{ item.unit }}) x {{ item.quantity }}</ion-label>
+          <ion-note slot="end">INR {{ item.lineTotal }}</ion-note>
+        </ion-item>
+      </ion-list>
+
+      <footer>
+        <span>Payment {{ order.payment.status }} via {{ order.payment.provider }}</span>
+        <strong>Total INR {{ order.total }}</strong>
+      </footer>
+    </ion-card>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<section class="page">
+  <section class="page-title">
+    <p class="eyebrow">Order history</p>
+    <h1>My orders</h1>
+  </section>
+
+  <p class="error-banner" *ngIf="error">{{ error }}</p>
+  <div class="empty-state" *ngIf="loading">Loading orders...</div>
+  <div class="empty-state" *ngIf="!loading && !orders.length">No orders yet.</div>
+
+  <div class="order-stack" *ngIf="!loading && orders.length">
+    <ion-card class="order-card" *ngFor="let order of orders">
+      <header>
+        <div>
+          <h2>{{ order.orderNumber }}</h2>
+          <p>{{ order.createdAt | date: 'medium' }}</p>
+        </div>
+        <ion-badge color="primary">{{ order.status }}</ion-badge>
+      </header>
+
+      <ion-list class="customer" lines="none">
+        <ion-item>
+          <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+          <ion-label>
+            <h3>{{ order.customer.fullName }}</h3>
+            <p>{{ order.customer.mobile }} | {{ order.customer.email }}</p>
+            <p>{{ address(order) }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-list class="items" lines="full">
+        <ion-item *ngFor="let item of order.items">
+          <ion-thumbnail slot="start">
+            <img [src]="item.imageUrl" [alt]="item.name">
+          </ion-thumbnail>
+          <ion-label>{{ item.name }} x {{ item.quantity }}</ion-label>
+          <ion-note slot="end">INR {{ item.lineTotal }}</ion-note>
+        </ion-item>
+      </ion-list>
+
+      <footer>
+        <span>Payment: {{ order.payment.status }}</span>
+        <strong>Total INR {{ order.total }}</strong>
+      </footer>
+    </ion-card>
+  </div>
+</section>

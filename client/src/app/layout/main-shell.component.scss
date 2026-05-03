@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.shell {
+  background: var(--ion-background-color);
+}
+
+ion-toolbar {
+  --background: rgba(255, 255, 255, 0.92);
+  --color: #15251f;
+}
+
+ion-menu ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+}
+
+ion-item.selected {
+  --background: rgba(30, 128, 88, 0.11);
+  --color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+ion-buttons ion-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  font-size: 10px;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.mobile-nav nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-height: 58px;
+}
+
+.mobile-nav a {
+  color: #607069;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  place-content: center;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mobile-nav a.active {
+  color: var(--ion-color-primary);
+}
+
+.mobile-nav ion-icon {
+  font-size: 21px;
+}
+
+@media (max-width: 860px) {
+  .mobile-nav {
+    display: block;
+  }
+}

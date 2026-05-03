@@ -1,0 +1,39 @@
+<ion-content class="auth-page">
+  <main class="auth-wrap">
+    <section class="brand-panel">
+      <div class="brand-mark">MF</div>
+      <h1>Mishti Farmer</h1>
+      <p>Fresh dairy, sweets, and farm staples delivered with care.</p>
+    </section>
+
+    <section class="auth-card">
+      <h2>Sign in</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input type="email" formControlName="email" autocomplete="email"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Password</ion-label>
+          <ion-input type="password" formControlName="password" autocomplete="current-password"></ion-input>
+        </ion-item>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+
+        <ion-button type="submit" expand="block" [disabled]="loading">
+          {{ loading ? 'Signing in...' : 'Login' }}
+        </ion-button>
+      </form>
+
+      <div class="demo-grid">
+        <ion-button fill="outline" size="small" (click)="useDemo('user')">Use User</ion-button>
+        <ion-button fill="outline" size="small" (click)="useDemo('admin')">Use Admin</ion-button>
+      </div>
+
+      <nav>
+        <a routerLink="/forgot-password">Forgot password?</a>
+        <a routerLink="/register">Create account</a>
+      </nav>
+    </section>
+  </main>
+</ion-content>

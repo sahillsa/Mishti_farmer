@@ -1,0 +1,63 @@
+<section class="page">
+  <section class="help-head">
+    <div>
+      <p class="eyebrow">Support</p>
+      <h1>Help & contact</h1>
+    </div>
+  </section>
+
+  <div class="help-layout">
+    <ion-card class="help-form">
+      <ion-card-header>
+        <ion-card-title>Send a query</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <ion-item>
+          <ion-label position="stacked">Mobile number</ion-label>
+          <ion-input formControlName="mobile" inputmode="tel"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Subject</ion-label>
+          <ion-input formControlName="subject"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Message</ion-label>
+          <ion-textarea formControlName="message" rows="5"></ion-textarea>
+        </ion-item>
+
+        <p class="success-banner" *ngIf="success">{{ success }}</p>
+        <p class="error-banner" *ngIf="error">{{ error }}</p>
+
+        <ion-button type="submit" expand="block" [disabled]="submitting">
+          <ion-icon slot="start" name="chatbubble-ellipses-outline"></ion-icon>
+          {{ submitting ? 'Sending...' : 'Submit query' }}
+        </ion-button>
+      </form>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="query-list">
+      <ion-card-header>
+        <ion-card-title>My queries</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+      <div class="empty-state" *ngIf="loading">Loading queries...</div>
+      <div class="empty-state" *ngIf="!loading && !queries.length">No support queries yet.</div>
+
+      <ion-card class="query-card" *ngFor="let query of queries">
+        <header>
+          <strong>{{ query.subject }}</strong>
+          <ion-badge color="primary">{{ query.status }}</ion-badge>
+        </header>
+        <p>{{ query.message }}</p>
+        <small>{{ query.createdAt | date: 'medium' }}</small>
+        <div class="reply" *ngIf="query.adminReply">
+          <strong>Admin reply</strong>
+          <p>{{ query.adminReply }}</p>
+        </div>
+      </ion-card>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</section>

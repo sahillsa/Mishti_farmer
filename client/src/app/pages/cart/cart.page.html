@@ -1,0 +1,108 @@
+<section class="page">
+  <section class="cart-head">
+    <div>
+      <p class="eyebrow">Checkout</p>
+      <h1>Cart</h1>
+    </div>
+    <ion-button fill="outline" routerLink="/products">
+      <ion-icon slot="start" name="storefront-outline"></ion-icon>
+      Continue shopping
+    </ion-button>
+  </section>
+
+  <div class="cart-layout">
+    <ion-card class="cart-list">
+      <ion-card-header>
+        <ion-card-title>Cart items</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item class="cart-row" *ngFor="let item of items" lines="full">
+          <ion-thumbnail slot="start">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name">
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{ item.product.name }}</h2>
+            <p>{{ item.product.unit }} | INR {{ item.product.price }}</p>
+          </ion-label>
+          <ion-input
+            type="number"
+            min="1"
+            [value]="item.quantity"
+            (ionChange)="update(item.product._id, quantityFromEvent($event))"
+            aria-label="Quantity">
+          </ion-input>
+          <ion-note slot="end">INR {{ item.product.price * item.quantity }}</ion-note>
+          <ion-button fill="clear" color="danger" (click)="remove(item.product._id)" aria-label="Remove product">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <div class="empty-state" *ngIf="!items.length">Your cart is empty.</div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="checkout-panel">
+      <ion-card-header>
+        <ion-card-title>Delivery details</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="form">
+          <ion-item>
+            <ion-label position="stacked">Full name</ion-label>
+            <ion-input formControlName="fullName"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Email</ion-label>
+            <ion-input type="email" formControlName="email"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Mobile number</ion-label>
+            <ion-input formControlName="mobile" inputmode="tel"></ion-input>
+          </ion-item>
+
+        <div formGroupName="address" class="address-grid">
+          <ion-item>
+            <ion-label position="stacked">Address line 1</ion-label>
+            <ion-input formControlName="line1"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Address line 2</ion-label>
+            <ion-input formControlName="line2"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">City</ion-label>
+            <ion-input formControlName="city"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">State</ion-label>
+            <ion-input formControlName="state"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Pincode</ion-label>
+            <ion-input formControlName="pincode" inputmode="numeric"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Landmark</ion-label>
+            <ion-input formControlName="landmark"></ion-input>
+          </ion-item>
+        </div>
+        </form>
+
+        <div class="summary">
+          <div><span>Subtotal</span><strong>INR {{ summary.subtotal }}</strong></div>
+          <div><span>Delivery</span><strong>INR {{ summary.deliveryFee }}</strong></div>
+          <div><span>Tax</span><strong>INR {{ summary.tax }}</strong></div>
+          <div class="total"><span>Total</span><strong>INR {{ summary.total }}</strong></div>
+        </div>
+
+        <p class="error-banner" *ngIf="error">{{ error }}</p>
+        <p class="success-banner" *ngIf="success">{{ success }}</p>
+
+        <ion-button expand="block" (click)="checkout()" [disabled]="placing || !items.length">
+          <ion-icon slot="start" name="card-outline"></ion-icon>
+          {{ placing ? 'Processing...' : 'Pay with Razorpay' }}
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</section>

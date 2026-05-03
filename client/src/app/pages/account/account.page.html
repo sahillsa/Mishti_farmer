@@ -1,0 +1,75 @@
+<section class="page" *ngIf="user$ | async as user">
+  <section class="account-head">
+    <div>
+      <p class="eyebrow">Profile</p>
+      <h1>My account</h1>
+    </div>
+    <ion-button color="danger" fill="outline" (click)="logout()">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Logout
+    </ion-button>
+  </section>
+
+  <section class="account-grid">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Contact</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+            <ion-label>
+              <h2>{{ user.fullName }}</h2>
+              <p>{{ user.email }}</p>
+              <p>{{ user.mobile || 'No mobile saved' }}</p>
+            </ion-label>
+            <ion-badge slot="end" color="primary">{{ user.role }}</ion-badge>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Saved address</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="full" *ngIf="user.addresses.length; else noAddress">
+          <ion-item *ngFor="let address of user.addresses">
+            <ion-icon slot="start" name="home-outline"></ion-icon>
+            <ion-label>
+              <p>{{ address.line1 }}, {{ address.line2 }}</p>
+              <p>{{ address.city }}, {{ address.state }} {{ address.pincode }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+        <ng-template #noAddress>
+          <p>Add delivery details during checkout.</p>
+        </ng-template>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Quick actions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+      <div class="action-grid">
+        <ion-button routerLink="/products">
+          <ion-icon slot="start" name="storefront-outline"></ion-icon>
+          Shop
+        </ion-button>
+        <ion-button routerLink="/orders" fill="outline">
+          <ion-icon slot="start" name="receipt-outline"></ion-icon>
+          Orders
+        </ion-button>
+        <ion-button routerLink="/help" fill="outline">
+          <ion-icon slot="start" name="chatbubble-ellipses-outline"></ion-icon>
+          Help
+        </ion-button>
+      </div>
+      </ion-card-content>
+    </ion-card>
+  </section>
+</section>
