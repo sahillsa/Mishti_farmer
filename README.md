@@ -58,7 +58,7 @@ Admin@12345
 
 ## GitHub Pages
 
-The repository includes `.github/workflows/deploy-pages.yml`. On every push to `main`, GitHub Actions builds the Ionic app with:
+The repository includes `.github/workflows/deploy-pages.yml`. On every push to `main`, GitHub Actions builds the Ionic app and publishes the static output to the `gh-pages` branch with:
 
 ```bash
 npm run build:gh-pages --workspace client
