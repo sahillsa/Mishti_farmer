@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Mishti Farmer icon">
+  <rect width="128" height="128" rx="18" fill="#1e8058"/>
+  <circle cx="90" cy="34" r="16" fill="#f4bd38"/>
+  <path d="M26 88c6-29 25-49 56-58 10 18 8 40-7 55-13 13-32 16-49 3Z" fill="#fff"/>
+  <path d="M34 82c17-9 30-22 39-39" fill="none" stroke="#1e8058" stroke-width="7" stroke-linecap="round"/>
+  <text x="64" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#fff">MF</text>
+</svg>
